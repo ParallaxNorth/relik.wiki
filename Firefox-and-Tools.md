@@ -7,12 +7,12 @@ for authorized security work.
 ## Installed packages
 
 The Dockerfile at
-[`image/Dockerfile`](https://github.com/ParallaxNorth/relik/blob/main/image/Dockerfile)
+[`image/Dockerfile`](https://github.com/ParallaxNorth/relik/blob/master/image/Dockerfile)
 installs:
 
 - `kali-linux-headless`
 - `tmux`, `neovim`, `zsh`, `htop`, `openvpn`
-- `atuin` (shell history), `tealdeer` (`tldr`)
+- `tealdeer` (`tldr`)
 - `arsenal-ng`
 - `iputils-ping`, `curl`, `ca-certificates`, `jq`, `python3`, `tzdata`
 - `firefox-esr`
@@ -21,8 +21,10 @@ installs:
 - `dbus-x11`, `fonts-dejavu-core`, `xfonts-base`, `x11-xserver-utils`
 
 `lootbox` is not an apt package; it is copied from `image/lootbox.py` to
-`/usr/local/bin/lootbox`. The image also pre-populates the `tldr` page cache
-with `tldr --update`.
+`/usr/local/bin/lootbox`. Atuin is installed as a pinned, checksum-verified
+release binary from GitHub because it is no longer available in Kali rolling
+apt repositories. The image also pre-populates the `tldr` page cache with
+`tldr --update`.
 
 ## Firefox ESR
 

@@ -5,8 +5,8 @@ and how releases are produced.
 
 ## Requirements
 
-- Go 1.23 or newer (the minimum in `go.mod`; CI reads the version from
-  `go.mod`).
+- Go 1.27.5 for CI and releases, matching `mise.toml` and `THIRD_PARTY_NOTICES`
+  (the minimum in `go.mod` is Go 1.23).
 - Python 3 for the `lootbox` tests and notices script.
 - Docker for building the container image.
 
@@ -62,8 +62,9 @@ scripts/                    Utility scripts such as notice generation
 The image is defined by `image/Dockerfile`:
 
 - Base: `kalilinux/kali-rolling`.
-- Installs Kali headless tooling, zsh, tmux, neovim, atuin, Firefox ESR, the
-  NoVNC desktop stack, and supporting packages.
+- Installs Kali headless tooling, zsh, tmux, neovim, Firefox ESR, the NoVNC
+  desktop stack, and supporting packages.
+- Installs a pinned, checksum-verified Atuin release binary from GitHub.
 - Copies in zsh configuration, Atuin configuration, pentest history, Firefox
   policies, openbox menu files, `lootbox`, and `relik-start`.
 - Downloads pinned Firefox extensions and verifies SHA-256 checksums.
@@ -110,7 +111,7 @@ and `.zip` on Windows. Archives include `LICENSE`, `NOTICE`,
 
 The workflow runs:
 
-- on pushes to `main` that touch `image/**` or
+- on pushes to `master` that touch `image/**` or
   `.github/workflows/docker.yml`,
 - on version tags `v*`,
 - on pull requests touching those paths (build only, no push),
@@ -123,7 +124,7 @@ Multi-arch builds target `linux/amd64` and `linux/arm64`. Images are tagged
 
 ## CI checks
 
-`.github/workflows/ci.yml` runs on pushes to `main` and on pull requests. It
+`.github/workflows/ci.yml` runs on pushes to `master` and on pull requests. It
 runs these checks:
 
 - formatting (`gofmt -l .`),
