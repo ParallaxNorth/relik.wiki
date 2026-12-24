@@ -20,7 +20,7 @@ for authorized security testing and lab work.
 | [NoVNC Desktop](NoVNC-Desktop) | Optional web desktop, 4K/HiDPI auto-detection, scaling, security, and image requirements. |
 | [Session Logging](Session-Logging) | Recording interactive shell sessions to host files and managing logging defaults. |
 | [Firefox and Included Tools](Firefox-and-Tools) | Default image packages, Firefox ESR policies and extensions, zsh/Atuin setup, and desktop menu. |
-| [Lootbox](Lootbox) | Pentest environment and loot store for targets, domains, credentials, and listener settings. |
+| [Lootbox](Lootbox) | Standalone pentest environment and loot store with workspaces, optional encryption, shell integration, and a TUI. |
 | [Troubleshooting](Troubleshooting) | Common Docker, mount, NoVNC, logging, image, and configuration problems. |
 | [Development and Releases](Development-and-Releases) | Building, testing, project layout, notices, and GitHub release/image workflows. |
 
@@ -46,8 +46,9 @@ for authorized security testing and lab work.
   workspace, plus pruning of unused clone images.
 - Firefox ESR with enterprise policies, managed bookmarks, and pinned security
   extensions.
-- Lootbox, a local environment and loot store for targets, domains,
-  credentials, and listener settings.
+- The standalone [Lootbox](https://github.com/ParallaxNorth/lootbox)
+  environment and loot store with a TUI, workspaces, and optional at-rest
+  encryption.
 - Binaries for Linux, macOS, and Windows (`amd64` and `arm64`).
 
 ## Core concepts

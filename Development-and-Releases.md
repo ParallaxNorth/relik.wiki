@@ -7,7 +7,7 @@ and how releases are produced.
 
 - Go 1.27.5 for CI and releases, matching `mise.toml` and `THIRD_PARTY_NOTICES`
   (the minimum in `go.mod` is Go 1.23).
-- Python 3 for the `lootbox` tests and notices script.
+- Python 3 for the notices script.
 - Docker for building the container image.
 
 ## Build and test targets
@@ -16,7 +16,7 @@ From the repository root:
 
 ```sh
 make build     # build ./relik for the current platform
-make test      # go test ./... and python3 image/lootbox_test.py
+make test      # go test ./...
 make vet       # go vet ./...
 make fmt       # gofmt -w .
 make notices   # regenerate THIRD_PARTY_NOTICES from Go dependencies
@@ -34,7 +34,6 @@ Checks run by CI:
 gofmt -l .
 go vet ./...
 go test ./...
-python3 image/lootbox_test.py
 python3 scripts/update-third-party-notices.py --check
 go build ./...
 ```
@@ -53,7 +52,7 @@ internal/relik/             Names, mounts, info files, paths, secrets, formattin
 internal/ui/                Lipgloss colored output
 internal/buildinfo/         Version/build metadata injected via ldflags
 image/                      Dockerfile, entrypoint, zshrc, Atuin config,
-                            Firefox policy, lootbox, history, notices/licenses
+                            Firefox policy, history, notices/licenses
 scripts/                    Utility scripts such as notice generation
 ```
 
@@ -64,9 +63,10 @@ The image is defined by `image/Dockerfile`:
 - Base: `kalilinux/kali-rolling`.
 - Installs Kali headless tooling, zsh, tmux, neovim, Firefox ESR, the NoVNC
   desktop stack, and supporting packages.
-- Installs a pinned, checksum-verified Atuin release binary from GitHub.
+- Installs pinned, checksum-verified Atuin and `lootbox` release binaries from
+  GitHub.
 - Copies in zsh configuration, Atuin configuration, pentest history, Firefox
-  policies, openbox menu files, `lootbox`, and `relik-start`.
+  policies, openbox menu files, and `relik-start`.
 - Downloads pinned Firefox extensions and verifies SHA-256 checksums.
 - Pre-populates the `tldr` cache with `tldr --update`.
 - Validates scripts and configuration during build.
@@ -130,7 +130,6 @@ runs these checks:
 - formatting (`gofmt -l .`),
 - `go vet ./...`,
 - `go test ./...`,
-- `python3 image/lootbox_test.py`,
 - third-party notices check,
 - `go build ./...`,
 - cross-compilation for all release targets.

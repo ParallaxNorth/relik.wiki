@@ -20,11 +20,12 @@ installs:
 - `openbox`, `xterm`
 - `dbus-x11`, `fonts-dejavu-core`, `xfonts-base`, `x11-xserver-utils`
 
-`lootbox` is not an apt package; it is copied from `image/lootbox.py` to
-`/usr/local/bin/lootbox`. Atuin is installed as a pinned, checksum-verified
-release binary from GitHub because it is no longer available in Kali rolling
-apt repositories. The image also pre-populates the `tldr` page cache with
-`tldr --update`.
+`lootbox` is not an apt package; it is installed from a pinned,
+checksum-verified release archive of the standalone
+[`ParallaxNorth/lootbox`](https://github.com/ParallaxNorth/lootbox)
+application. Atuin is installed the same way because `atuin` is no longer
+available in Kali rolling apt repositories. The image also pre-populates the
+`tldr` page cache with `tldr --update`.
 
 ## Firefox ESR
 
@@ -103,6 +104,9 @@ The default zsh configuration is installed at `/root/.zshrc` and
 - Atuin shell integration configured for offline/CTF use
   (`auto_sync = false`, `update_check = false`). The configuration is at
   `/root/.config/atuin/config.toml` and copied to `/etc/skel`.
+- Lootbox shell integration via `eval "$(lootbox shell-init zsh)"`, which
+  refreshes the active environment after lootbox commands and from a prompt
+  hook.
 - Up arrow opens Atuin history search. `Ctrl-P` recalls the previous command
   directly using zsh's own history widget, and `Ctrl-[` acts as Escape on the
   command line.
@@ -126,10 +130,12 @@ supported. Containers created from images without it are started with
 
 ## Lootbox
 
-`lootbox` is copied to `/usr/local/bin/lootbox` and aliased to `lb` in zsh. It
-stores targets, domains, credentials, and listening settings and exports them
-into the shell. See the [Lootbox](Lootbox) page for the command and TUI
-reference.
+The standalone `lootbox` application (pinned release `v0.1.0`) is installed
+at `/usr/local/bin/lootbox` and aliased to `lb` in zsh. It stores targets,
+domains, credentials, and listening settings in namespaced variables,
+supports multiple workspaces and optional at-rest encryption, and includes a
+full CLI and TUI. See the [Lootbox](Lootbox) page for commands, storage,
+security, and shell integration details.
 
 ## Image build details
 
