@@ -6,8 +6,11 @@
 relik [COMMAND] [NAME]
 ```
 
-If `COMMAND` is omitted, relik enters `NAME` (creating and starting it if
-needed). If `NAME` is omitted, the default container name `default` is used.
+Running `relik` with no arguments shows help. To create, start, and enter the
+default container, use `relik shell` (alias for `enter`) or `relik enter`.
+`relik start` creates and starts the default container without entering. A
+single `relik NAME` argument enters the named container. If `NAME` is omitted
+for commands that accept one, the default container name `default` is used.
 Global flags can be placed before or after the subcommand.
 
 ## Commands
@@ -110,8 +113,11 @@ relik start scratch --mount ~/scratch
 ## Examples
 
 ```sh
-# Default container
+# Show help
 relik
+
+# Default container (shell is an alias for enter)
+relik shell
 relik enter
 relik start
 relik stop

@@ -51,8 +51,8 @@ internal/docker/            Docker CLI wrapper and argument construction
 internal/relik/             Names, mounts, info files, paths, secrets, formatting
 internal/ui/                Lipgloss colored output
 internal/buildinfo/         Version/build metadata injected via ldflags
-image/                      Dockerfile, entrypoint, zshrc, Atuin config,
-                            Firefox policy, history, notices/licenses
+image/                      Dockerfile, entrypoint, Xfce configs/helper, zshrc,
+                            Atuin config, Firefox policy, history, notices/licenses
 scripts/                    Utility scripts such as notice generation
 ```
 
@@ -65,8 +65,11 @@ The image is defined by `image/Dockerfile`:
   desktop stack, and supporting packages.
 - Installs pinned, checksum-verified Atuin and `lootbox` release binaries from
   GitHub.
-- Copies in zsh configuration, Atuin configuration, pentest history, Firefox
-  policies, openbox menu files, and `relik-start`.
+- Installs the Xfce desktop (`xfwm4`, `xfce4-panel`, `xfdesktop4`,
+  `xfce4-session`, `xfce4-settings`, `xfconf`) with panel and session configs
+  and a scaling helper for 4K/HiDPI VNC sessions.
+- Copies in zsh configuration, tmux configuration (`set-clipboard on`),
+  Atuin configuration, pentest history, Firefox policies, and `relik-start`.
 - Downloads pinned Firefox extensions and verifies SHA-256 checksums.
 - Pre-populates the `tldr` cache with `tldr --update`.
 - Validates scripts and configuration during build.

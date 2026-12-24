@@ -28,10 +28,12 @@ for authorized security testing and lab work.
 
 - Named `relik-<name>` containers that stay available after you exit and can be
   stopped, started, cloned, listed, and removed.
+- Runs as a passwordless non-root `relik` user with auto-login and passwordless
+  `sudo`, keeping browser sandboxes usable while allowing privileged commands.
 - A preconfigured Kali image with `kali-linux-headless`, `tmux`, `neovim`,
   `atuin`, zsh, Firefox ESR, common command-line tools, and an optional NoVNC
   desktop stack.
-- Optional NoVNC web desktop with TigerVNC, openbox, and noVNC, published only
+- Optional NoVNC web desktop with TigerVNC, Xfce, and noVNC, published only
   on the host loopback interface with a generated per-container password.
 - Automatic NoVNC sizing: detects the host monitor resolution at container
   creation and uses 2x desktop scaling on 4K/HiDPI displays by default. Both
@@ -80,7 +82,10 @@ See [Configuration](Configuration) for the full reference.
 # Install (see Installation for all platforms)
 go install github.com/ParallaxNorth/relik@latest
 
-# On first run, relik asks a few setup questions and saves defaults
+# First run asks setup questions and enters the default container
+relik shell
+
+# Show help
 relik
 
 # Later, work with named containers

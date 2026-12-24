@@ -20,8 +20,9 @@ Set `RELIK_CONFIG` to use a different file path.
 
 ## First-run setup and editing
 
-On first run, if the configuration file does not exist, relik starts an
-interactive setup helper when stdin is a terminal. It prompts for the default
+On first run, run a command such as `relik shell` or `relik start`. If the
+configuration file does not exist, relik starts an interactive setup helper
+when stdin is a terminal. It prompts for the default
 image, timezone override, logging and VNC defaults, resources directory, and
 any default mounts. In a non-interactive environment, built-in defaults are
 saved without prompting.

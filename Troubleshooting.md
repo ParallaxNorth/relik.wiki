@@ -1,5 +1,20 @@
 # Troubleshooting
 
+## Inside the container
+
+### Permission denied running apt or system commands
+
+The shell runs as the non-root `relik` user. Prefix privileged commands with
+`sudo`; the account has passwordless sudo:
+
+```sh
+sudo apt-get update
+sudo apt-get install chromium
+```
+
+Use `sudo -i` for a root shell. Avoid launching GUI browsers as root when
+possible; the normal `relik` user keeps Chromium's sandbox enabled.
+
 ## Docker and permissions
 
 ### "docker CLI not found in PATH"

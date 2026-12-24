@@ -1,7 +1,8 @@
 # NoVNC Desktop
 
 relik's default container image includes an optional lightweight web desktop:
-TigerVNC (`Xtigervnc`), openbox, xterm, and noVNC served through websockify.
+TigerVNC (`Xtigervnc`), the Xfce desktop (`xfwm4`, `xfce4-panel`,
+`xfdesktop4`, `xfce4-settings`), xterm, and noVNC served through websockify.
 It is disabled by default.
 
 ## Enabling the desktop
@@ -44,7 +45,9 @@ When the container starts, `/usr/local/bin/relik-start` writes
 `~/.vnc/passwd` and starts:
 
 - `Xtigervnc` on `127.0.0.1:5901` with `-localhost`,
-- `openbox`,
+- `dbus-launch --exit-with-session /usr/local/bin/relik-xfce-session`, which
+  applies scaling settings and starts `xfce4-session` (`xfwm4`,
+  `xfsettingsd`, `xfce4-panel`, and `xfdesktop`),
 - `websockify` on container port `6080`, serving noVNC at `/vnc.html` and
   forwarding to `127.0.0.1:5901`.
 
@@ -73,7 +76,8 @@ host loopback interface, so the desktop is not exposed to your network.
 - The VNC password is random per container and stored in `info.json` (`0600`)
   inside an owner-only directory. Treat that file as sensitive.
 - VNC authentication uses only the first eight password characters.
-- The desktop runs as the container's root user, like the container shell.
+- The desktop runs as the container's non-root `relik` user, like the container
+  shell. Chromium can therefore keep its sandbox enabled.
 
 ## Resolution and HiDPI scaling
 
@@ -142,18 +146,26 @@ environment variables to the container so desktop apps and shells opened with
 | `GDK_SCALE` | `2` |
 | `GDK_DPI_SCALE` | `0.5` |
 | `QT_SCALE_FACTOR` | `2` |
-| `XCURSOR_SIZE` | `48` |
+| `XCURSOR_SIZE` | `40` |
 
-The container entrypoint also writes X resources for the X server:
+The container entrypoint also configures Xfconf for Xfce and writes X
+resources for the X server:
 
-```text
-Xft.dpi: 192
-Xcursor.size: 48
-```
+- `/xsettings/Gdk/WindowScalingFactor` = `scale`
+- `/xsettings/Gdk/UnscaledDPI` = `98304` (96 DPI in 1/1024 units)
+- `/xsettings/Xft/DPI` = `96 * scale`
+- Xfwm4 theme: `Default-xhdpi` when `scale` > 1, otherwise `Default`
+- Xfwm4 compositing disabled for reliable VNC rendering
+- `Xft.dpi: 96 * scale` and `Xcursor.size: 24 * scale - 8` for scales above
+  1 (`40` at 2x instead of `48`), keeping the HiDPI cursor one 8px size step
+  smaller than pure scaling. At 1x the default 24px cursor is used. Xfce's
+  `/Gtk/CursorThemeSize` is set to the same value by `relik-xfce-session`.
 
-`GDK_DPI_SCALE=0.5` compensates for the larger `Xft.dpi`, so GTK and Firefox
-fonts are not scaled twice. GTK/Firefox, Qt, and X11 apps render at 2x logical
-size while the framebuffer stays at the native 4K resolution. For other scale
+`GDK_DPI_SCALE=0.5` at 2x compensates for the larger `Xft.dpi`, so GTK and
+Firefox fonts are not scaled twice. GTK/Firefox, Qt, and X11 apps render at 2x
+logical size while the framebuffer stays at the native 4K resolution. This
+keeps the Xfce panel, window decorations, desktop menu, and applications
+consistent at 2x on 4K displays and 1x on 1920x1080 displays. For other scale
 values, `Xft.dpi` is `96 * scale` and `GDK_DPI_SCALE` is approximately
 `1 / scale`.
 
@@ -179,16 +191,23 @@ Existing containers keep their original geometry and scale.
 The container entrypoint (`/usr/local/bin/relik-start`) starts:
 
 - `Xtigervnc :1 -localhost -geometry ... -depth 24`
-- `openbox` as the window manager
+- `dbus-launch --exit-with-session /usr/local/bin/relik-xfce-session`, which
+  configures Xfconf and starts `xfce4-session`
 - `websockify` serving `/usr/share/novnc` and forwarding to `127.0.0.1:5901`
 
-The openbox root menu includes:
+The Xfce session starts `xfwm4`, `xfsettingsd`, `xfce4-panel`, and
+`xfdesktop`. The default panel is configured at
+`/etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml` and provides:
 
-- Firefox ESR
-- Terminal (`xterm`)
-- Terminal (htop)
-- Reconfigure Openbox
-- Restart Openbox
+- an **Applications** menu generated from installed `.desktop` files, so newly
+  installed GUI applications appear automatically
+- window buttons for switching between open applications
+- a workspace pager, system tray, clock, and session actions
+
+The Xfce desktop right-click menu is provided by `xfdesktop` and is also
+generated from installed `.desktop` application entries. The session's
+failsafe startup list is configured at
+`/etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-session.xml`.
 
 When NoVNC is disabled, the entrypoint runs `sleep infinity` instead of
 starting the desktop services. The container persists and can be started or

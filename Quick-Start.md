@@ -4,11 +4,14 @@ This page covers the first run, creating containers, and common tasks.
 
 ## 1. First run
 
-Run relik with no arguments:
+Run `relik shell` (or another command that loads configuration) to trigger the
+first-run helper and enter the default container:
 
 ```sh
-relik
+relik shell
 ```
+
+Running `relik` with no arguments shows help instead of starting a container.
 
 On first run, relik creates its configuration directory and starts an
 interactive setup helper when stdin is a terminal. It asks for:
@@ -30,11 +33,14 @@ default `~/.local/share/relik/resources`) and mounted read-only at
 
 ## 2. Create and enter a container
 
-With no arguments, relik creates, starts, and enters the default container:
+With `relik shell` (or `relik enter` with no name), relik creates, starts, and
+enters the default container:
 
 ```sh
-relik
+relik shell
 ```
+
+Running `relik` with no arguments prints help.
 
 The container exists in Docker as `relik-default`. To use a name:
 
@@ -43,8 +49,9 @@ relik enter work
 ```
 
 This creates and starts `relik-work` if it does not exist, starts it if it is
-stopped, then opens an interactive shell. When you exit the shell, the
-container keeps running and its files persist.
+stopped, then opens an interactive shell as the non-root `relik` user. When you
+exit the shell, the container keeps running and its files persist. Use `sudo`
+for system-level commands (for example `sudo apt-get install ...`).
 
 Other named commands:
 

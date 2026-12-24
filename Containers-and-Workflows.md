@@ -7,7 +7,7 @@ They persist on disk and stop or restart independently of your shell.
 
 | Action | Command | Notes |
 | --- | --- | --- |
-| Enter | `relik [enter] [NAME]` | Creates and starts if missing; starts if stopped; then opens an interactive shell. |
+| Enter | `relik enter [NAME]`, `relik shell [NAME]` | Creates and starts if missing; starts if stopped; then opens an interactive shell. |
 | Start | `relik start [NAME]` | Creates and starts if missing, or starts an existing stopped container. Does not enter. |
 | Stop | `relik stop [NAME]` | Stops a running container. |
 | Remove | `relik rm [NAME]` | Force-removes the container and its info file. Log files are kept. |
@@ -15,7 +15,9 @@ They persist on disk and stop or restart independently of your shell.
 | Inspect | `relik info [NAME]` | Shows live status plus saved metadata and mounts. |
 | Clone | `relik clone SRC NEW` | Commits a clone image and creates a new stopped container. |
 
-The default name is `default` when `NAME` is omitted.
+The default name is `default` when `NAME` is omitted. Running `relik` with no
+arguments shows help; use `relik shell` (alias for `enter`) or `relik start` to
+create/start the default container.
 
 ### Creation-time settings
 
@@ -34,6 +36,22 @@ exception: its saved preference can be changed with `--logging` or
 `--logging=false` on `start` or `enter`. To apply other changed settings,
 remove the container and create it again. Files in the container's writable
 layer are lost when it is removed unless you cloned them or copied them out.
+
+## User and permissions
+
+Containers run as the non-root `relik` user (passwordless account, auto-logged
+in) with passwordless sudo configured in `/etc/sudoers.d/relik`. Use `sudo` for
+privileged commands:
+
+```sh
+sudo apt-get update
+sudo apt-get install chromium
+sudo -i
+```
+
+Normal GUI apps and shells run unprivileged so sandboxes work; `sudo` provides
+full system access when needed. The `root` account remains available for
+container administration via `docker exec -u root`.
 
 ## Shell selection
 
